@@ -62,6 +62,7 @@ Environment variables (required):
 Environment variables (optional):
   OPENPAY_COUNTRY        Country code: mx (default), co, pe
   OPENPAY_PRODUCTION     Set to "true" for production (default: sandbox)
+  OPENPAY_BASE_URL       Override the API base URL (e.g. https://custom-api.example.com)
 
 Resources:
   merchant               Merchant info
@@ -220,6 +221,13 @@ if (!apiKey) {
 
 // Initialize SDK
 const openpay = new Openpay(merchantId, apiKey, country, isProduction);
+
+// Override base URL if provided
+const customBaseUrl = process.env.OPENPAY_BASE_URL;
+if (customBaseUrl) {
+  Openpay.BASE_URL = customBaseUrl;
+  Openpay.SANDBOX_URL = customBaseUrl;
+}
 
 // --- 6. Promisify helper ---
 function callSdk(fn, ...args) {

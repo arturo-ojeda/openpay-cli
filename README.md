@@ -31,6 +31,7 @@ Set these environment variables:
 | `OPENPAY_API_KEY` | Yes | Your private API key |
 | `OPENPAY_COUNTRY` | No | `mx` (default), `co`, or `pe` |
 | `OPENPAY_PRODUCTION` | No | Set to `true` for production (default: sandbox) |
+| `OPENPAY_BASE_URL` | No | Override the API base URL (e.g. `https://custom-api.example.com`) |
 
 ```bash
 export OPENPAY_MERCHANT_ID="your_merchant_id"
